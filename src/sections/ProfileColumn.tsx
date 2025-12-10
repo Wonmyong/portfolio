@@ -1,20 +1,24 @@
-import { usePortfolioStore } from '../store/usePortfolioStore'
+import { usePortfolioStore } from "../store/usePortfolioStore";
 
 export const ProfileColumn = () => {
-  const { personalInfo } = usePortfolioStore()
+  const { personalInfo } = usePortfolioStore();
 
-  if (!personalInfo) return null
+  if (!personalInfo) return null;
 
   return (
     <div className="space-y-8">
       <div>
         {/* 프로필 사진 */}
         <div className="mb-5">
-          <div className="w-24 h-24 rounded-full bg-gray-100 flex items-center justify-center border border-gray-200">
+          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center border-2 border-gray-300 shadow-inner">
             {personalInfo.avatar ? (
-              <img src={personalInfo.avatar} alt={personalInfo.name} className="w-full h-full rounded-full object-cover" />
+              <img
+                src={personalInfo.avatar}
+                alt={personalInfo.name}
+                className="w-full h-full rounded-full object-cover"
+              />
             ) : (
-              <span className="text-gray-300 text-3xl">👤</span>
+              <span className="text-gray-400 text-3xl">👤</span>
             )}
           </div>
         </div>
@@ -27,7 +31,7 @@ export const ProfileColumn = () => {
         )}
 
         {/* 이름 */}
-        <h3 className="text-xl font-medium text-gray-900 mb-5">
+        <h3 className="text-2xl font-semibold text-gray-900 mb-5 tracking-tight">
           {personalInfo.name}
         </h3>
 
@@ -49,68 +53,107 @@ export const ProfileColumn = () => {
             <div className="space-y-4">
               {personalInfo.education.map((edu) => {
                 // 년도 추출 (시작 년도만)
-                const startYear = edu.period.split(' ~ ')[0]?.split('.')[0] || ''
+                const startYear =
+                  edu.period.split(" ~ ")[0]?.split(".")[0] || "";
                 return (
-                  <div key={edu.id} className="text-sm text-gray-900 flex gap-4">
-                    <span className="text-gray-600 flex-shrink-0 w-16">{startYear}:</span>
-                    <span className="leading-relaxed">
+                  <div
+                    key={edu.id}
+                    className="text-sm text-gray-800 flex gap-4"
+                  >
+                    <span className="text-gray-500 font-medium flex-shrink-0 w-16">
+                      {startYear}
+                    </span>
+                    <span className="leading-relaxed text-gray-700">
                       {edu.school}
                       {edu.major && ` ${edu.major}`}
                     </span>
                   </div>
-                )
+                );
               })}
+            </div>
+          </div>
+        )}
+
+        {/* 주요 사용 기술 */}
+        {personalInfo.skills && personalInfo.skills.length > 0 && (
+          <div className="mb-8 pt-6 border-t border-gray-300">
+            <h3 className="text-xs font-medium text-gray-900 mb-3 uppercase tracking-wider">
+              주요 사용 기술
+            </h3>
+            <div className="space-y-3">
+              {personalInfo.skills.map((skill) => (
+                <div
+                  key={skill.id}
+                  className="flex items-center justify-between"
+                >
+                  <span className="text-sm text-gray-700">{skill.name}</span>
+                  <div className="flex gap-1">
+                    {[1, 2, 3, 4, 5].map((level) => (
+                      <div
+                        key={level}
+                        className={`w-2 h-2 rounded-full ${
+                          level <= skill.level ? "bg-gray-900" : "bg-gray-200"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 주요 사용 툴 */}
+        {personalInfo.tools && personalInfo.tools.length > 0 && (
+          <div className="mb-8 pt-6 border-t border-gray-300">
+            <h3 className="text-xs font-medium text-gray-900 mb-3 uppercase tracking-wider">
+              주요 사용 툴
+            </h3>
+            <div className="space-y-3">
+              {personalInfo.tools.map((tool) => (
+                <div
+                  key={tool.id}
+                  className="flex items-center justify-between"
+                >
+                  <span className="text-sm text-gray-700">{tool.name}</span>
+                  <div className="flex gap-1">
+                    {[1, 2, 3, 4, 5].map((level) => (
+                      <div
+                        key={level}
+                        className={`w-2 h-2 rounded-full ${
+                          level <= tool.level ? "bg-gray-900" : "bg-gray-200"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         )}
       </div>
 
-      {/* FOCUS와 TOOL 나란히 */}
-      {(personalInfo.focus || personalInfo.tools) && (
-        <div className="pt-6 border-t border-gray-200">
-          <div className="grid grid-cols-2 gap-8">
-            {personalInfo.focus && personalInfo.focus.length > 0 && (
-              <div>
-                <h3 className="text-xs font-medium text-gray-900 mb-3 uppercase tracking-wider">FOCUS</h3>
-                <div className="space-y-1.5">
-                  {personalInfo.focus.map((item, index) => (
-                    <p key={index} className="text-sm text-gray-700">{item}</p>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {personalInfo.tools && personalInfo.tools.length > 0 && (
-              <div>
-                <h3 className="text-xs font-medium text-gray-900 mb-3 uppercase tracking-wider">TOOL</h3>
-                <div className="space-y-3">
-                  {personalInfo.tools.map((tool) => (
-                    <div key={tool.id} className="flex items-center justify-between">
-                      <span className="text-sm text-gray-700">{tool.name}</span>
-                      <div className="flex gap-1">
-                        {[1, 2, 3, 4, 5].map((level) => (
-                          <div
-                            key={level}
-                            className={`w-2 h-2 rounded-full ${
-                              level <= tool.level
-                                ? 'bg-gray-900'
-                                : 'bg-gray-200'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+      {/* FOCUS */}
+      {personalInfo.focus && personalInfo.focus.length > 0 && (
+        <div className="pt-6 border-t border-gray-300">
+          <h3 className="text-xs font-medium text-gray-900 mb-3 uppercase tracking-wider">
+            FOCUS
+          </h3>
+          <div className="space-y-1.5">
+            {personalInfo.focus.map((item, index) => (
+              <p key={index} className="text-sm text-gray-700">
+                {item}
+              </p>
+            ))}
           </div>
         </div>
       )}
 
       {personalInfo.socialLinks && personalInfo.socialLinks.length > 0 && (
         <div className="pt-6 border-t border-gray-200">
-          <h3 className="text-xs font-medium text-gray-900 mb-3 uppercase tracking-wider">ACTIVE</h3>
+          <h3 className="text-xs font-medium text-gray-900 mb-3 uppercase tracking-wider">
+            ACTIVE
+          </h3>
           <div className="flex gap-4">
             {personalInfo.socialLinks.map((link) => (
               <a
@@ -127,5 +170,5 @@ export const ProfileColumn = () => {
         </div>
       )}
     </div>
-  )
-}
+  );
+};

@@ -6,17 +6,17 @@ export const CareerColumn = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-xl font-medium text-gray-900 mb-6">Career</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-6 tracking-tight">Career</h2>
         <div className="space-y-4">
           {careers.length > 0 ? (
             careers.map((career) => (
-              <div key={career.id} className="text-sm text-gray-900">
+              <div key={career.id} className="text-sm text-gray-800">
                 <div className="flex gap-4 leading-relaxed">
-                  <span className="text-gray-600 flex-shrink-0 w-32">
+                  <span className="text-gray-500 font-medium flex-shrink-0 w-32">
                     {career.period}
                     {career.position && ` ${career.position}`}
                   </span>
-                  <span>{career.company}</span>
+                  <span className="text-gray-700">{career.company}</span>
                 </div>
                 {career.description && (
                   <p className="text-gray-600 mt-1 text-xs leading-relaxed ml-36">{career.description}</p>
@@ -29,15 +29,15 @@ export const CareerColumn = () => {
         </div>
       </div>
 
-      <div className="pt-6 border-t border-gray-200">
-        <h2 className="text-xl font-medium text-gray-900 mb-6">Certificates</h2>
+      <div className="pt-6 border-t border-gray-300">
+        <h2 className="text-xl font-semibold text-gray-900 mb-6 tracking-tight">Certificates</h2>
         <div className="space-y-4">
           {certificates.length > 0 ? (
             certificates.map((cert) => (
-              <div key={cert.id} className="text-sm text-gray-900">
+              <div key={cert.id} className="text-sm text-gray-800">
                 <div className="flex gap-4 leading-relaxed">
-                  <span className="text-gray-600 flex-shrink-0 w-32">{cert.date}</span>
-                  <span>{cert.name}</span>
+                  <span className="text-gray-500 font-medium flex-shrink-0 w-32">{cert.date}</span>
+                  <span className="text-gray-700">{cert.name}</span>
                 </div>
                 {cert.description && (
                   <p className="text-gray-600 mt-1 text-xs leading-relaxed ml-36">{cert.description}</p>

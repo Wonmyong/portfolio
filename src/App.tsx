@@ -51,6 +51,45 @@ function App() {
           status: "졸업",
         },
       ],
+      skills: [
+        {
+          id: "1",
+          name: "PHP ( Codeigniter 3,4 )",
+          level: 4, // 난이도 중
+        },
+        {
+          id: "2",
+          name: "Mysql / Oracle",
+          level: 4, // 난이도 중
+        },
+        {
+          id: "3",
+          name: "VUE 2,3",
+          level: 5, // 난이도 상
+        },
+        {
+          id: "4",
+          name: "React & Next.js",
+          level: 3, // 난이도 중
+        },
+      ],
+      tools: [
+        {
+          id: "1",
+          name: "VScode",
+          level: 3, // 난이도 중
+        },
+        {
+          id: "2",
+          name: "Cursor AI",
+          level: 4, // 난이도 중
+        },
+        {
+          id: "3",
+          name: "Figma",
+          level: 2, // 난이도 하
+        },
+      ],
       socialLinks: [],
     };
 
@@ -91,7 +130,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 antialiased">
+    <div className="min-h-screen bg-gray-50 text-gray-900 antialiased">
       <Header />
       <main>
         <MainPage />

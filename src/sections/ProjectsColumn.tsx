@@ -23,7 +23,7 @@ export const ProjectsColumn = () => {
 
   return (
     <div>
-      <h2 className="text-xl font-medium text-gray-900 mb-6">Projects</h2>
+      <h2 className="text-xl font-semibold text-gray-900 mb-6 tracking-tight">Projects</h2>
       <div className="space-y-6">
         {sortedYears.length > 0 ? (
           sortedYears.map((year) => (
@@ -31,11 +31,11 @@ export const ProjectsColumn = () => {
               {projectsByYear[year].map((project) => (
                 <div key={project.id} className="text-sm">
                   <div className="flex gap-2 items-start mb-2">
-                    <span className="text-gray-600 text-xs">{year}</span>
+                    <span className="text-gray-500 text-xs font-medium">{year}</span>
                     <span className="text-gray-400">•</span>
-                    <h3 className="text-gray-900 font-medium">{project.title}</h3>
+                    <h3 className="text-gray-800 font-semibold">{project.title}</h3>
                   </div>
-                  <p className="text-gray-700 text-xs leading-relaxed ml-16">
+                  <p className="text-gray-600 text-xs leading-relaxed ml-16">
                     {project.description}
                   </p>
                 </div>

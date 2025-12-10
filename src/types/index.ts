@@ -57,6 +57,7 @@ export type PersonalInfo = {
   avatar?: string
   education?: Education[]
   focus?: string[]
+  skills?: Tool[]
   tools?: Tool[]
   socialLinks: SocialLink[]
 }
